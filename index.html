@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recuperación del Sistema</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+}
+
+/* PANTALLAS */
+.screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* GLITCH */
+.glitch {
+    font-size: 2.2rem;
+    animation: glitch 0.8s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    50% { text-shadow: -2px -2px blue; }
+    100% { text-shadow: 2px -2px lime; }
+}
+
+/* BOTONES */
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #00ffea;
+    border: none;
+    cursor: pointer;
+}
+
+/* OCULTO */
+.hidden {
+    display: none;
+}
+
+/* ===== WEB ===== */
+#web {
+    display: none;
+}
+
+/* VARIABLES */
+:root {
+    --color-primario: #e4002b;
+    --color-secundario: #fff5f7;
+    --color-texto: #333;
+    --color-blanco: #ffffff;
+}
+
+body.light {
+    background: var(--color-secundario);
+    color: var(--color-texto);
+}
+
+body.dark {
+    --color-secundario: #121212;
+    --color-texto: #f5f5f5;
+    --color-blanco: #1e1e1e;
+}
+
+header {
+    background: var(--color-primario);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+main {
+    padding: 20px;
+}
+
+.servicios {
+    display: grid;
+    gap: 20px;
+}
+
+.card {
+    background: var(--color-blanco);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+form {
+    background: var(--color-blanco);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+footer {
+    background: var(--color-primario);
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* CHATBOT */
+#chatbot {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #111;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA 1 -->
+<div id="s1" class="screen">
+    <h1 class="glitch">⚠ SISTEMA COMPROMETIDO ⚠</h1>
+    <p style="max-width:400px;text-align:center;">
+    Helados Bon desapareció de internet en una sola noche...<br><br>
+    Un USB dejó un mensaje:<br>
+    <b>"Reinvéntate o desaparece."</b>
+    </p>
+    <button onclick="next()">Tratar de restaurar sistema</button>
+</div>
+
+<!-- PANTALLA 2 -->
+<div id="s2" class="screen hidden">
+    <h2>Proceso de Recuperación</h2>
+    <p style="max-width:500px;text-align:center;">
+    El sistema fue reconstruido desde cero utilizando nuevas tecnologías web.  
+    Se implementaron medidas de seguridad, una nueva identidad digital y herramientas interactivas  
+    para garantizar que la empresa nunca vuelva a desaparecer.  
+    <br><br>
+    Ahora Helados Bon no solo volvió… volvió más fuerte. 🚀
+    </p>
+    <button onclick="restore()">Restaurar Sistema</button>
+</div>
+
+<!-- WEB -->
+<div id="web">
+
+<header>
+    <h1>Helados Bon</h1>
+    <p>El sabor que nos une 🍦</p>
+    <button onclick="toggleDarkMode()">🌙 Cambiar modo</button>
+</header>
+
+<main>
+
+<section>
+    <h2>Nuestros Productos</h2>
+    <p id="contador">Este mes hemos servido +0 clientes felices</p>
+
+    <div class="servicios">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f">
+            <h3>Helados Artesanales</h3>
+            <p>Sabores tropicales y clásicos.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371">
+            <h3>Batidas</h3>
+            <p>Refrescantes y deliciosas.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505253213348-cd54c1d0d3b5">
+            <h3>Postres Especiales</h3>
+            <p>Perfectos para cualquier ocasión.</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Ubicación</h2>
+    <iframe src="https://www.google.com/maps?q=Helados+Bon+Santo+Domingo&output=embed"
+    width="100%" height="300" style="border:0;"></iframe>
+</section>
+
+<section>
+    <h2>Contáctanos</h2>
+    <form>
+        <input placeholder="Nombre">
+        <input placeholder="Correo">
+        <textarea placeholder="Mensaje"></textarea>
+        <button>Enviar</button>
+    </form>
+</section>
+
+<!-- MENSAJE FINAL -->
+<section style="margin-top:30px; text-align:center; background: var(--color-blanco); padding:20px; border-radius:15px;">
+    <h2>🔥 Hemos vuelto</h2>
+    <p style="max-width:600px; margin:auto;">
+        Nos borraron de internet… pero no pudieron borrar lo que somos.  
+        Hoy regresamos más fuertes, más digitales y más cerca de ti.  
+        <b>Helados Bon renace</b>, listo para seguir endulzando cada momento. 🍦  
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Helados Bon - Proyecto Académico</p>
+</footer>
+
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot" class="hidden">
+    <p><b>Asistente:</b> Bienvenido 👋</p>
+    <input id="chatInput" placeholder="Pregúntame algo...">
+</div>
+
+<script>
+
+// PANTALLAS
+function next(){
+    document.getElementById("s1").classList.add("hidden");
+    document.getElementById("s2").classList.remove("hidden");
+}
+
+function restore(){
+    document.getElementById("s2").classList.add("hidden");
+    document.body.classList.add("light");
+    document.getElementById("web").style.display = "block";
+    document.getElementById("chatbot").classList.remove("hidden");
+}
+
+// CONTADOR
+let contador = 0;
+setInterval(()=>{
+    contador++;
+    document.getElementById("contador").textContent =
+    "Este mes hemos servido +" + contador + " clientes felices";
+},15);
+
+// DARK MODE
+function toggleDarkMode(){
+    document.body.classList.toggle("dark");
+}
+
+// CHATBOT
+document.getElementById("chatInput").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        let msg = this.value.toLowerCase();
+        let respuesta = "No entendí 😅";
+
+        if(msg.includes("horario")) respuesta = "Abrimos todos los días 🍦";
+        if(msg.includes("ubicacion")) respuesta = "Estamos en Santo Domingo 📍";
+        if(msg.includes("precio")) respuesta = "Precios accesibles 💸";
+
+        alert(respuesta);
+        this.value = "";
+    }
+});
+
+// EASTER EGG
+document.addEventListener("keydown", e=>{
+    if(e.key === "b"){
+        alert("🔥 Sistema oculto desbloqueado");
+    }
+});
+</script>
+
+</body>
+</html>
